@@ -1,0 +1,97 @@
+/* --- SECCIÓN SERVICIOS --- */
+.servicios {
+  position: relative;
+  /* Altura suficiente para que luzca la foto */
+  min-height: 90vh; 
+  padding: 4rem 2rem;
+  
+  /* Configuración de la imagen */
+  background-image: url('/src/assets/img/Inicio3-1.png');
+  background-size: cover;
+  background-position: center top; /* Alineamos arriba para asegurar que se vean las caras */
+  background-attachment: fixed; /* Efecto Parallax elegante */
+
+  /* Flexbox para organizar: Título arriba, tarjetas abajo */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; 
+  align-items: center;
+}
+
+/* DEGRADADO SUAVE (El truco mágico) */
+/* Esto crea una transición de transparente a blanco en la parte baja */
+.servicios::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  /* Arriba transparente (0%), abajo blanco sólido (95%) */
+  background: linear-gradient(to bottom, rgba(255,255,255,0) 40%, rgba(255,255,255,1) 95%);
+  z-index: 1;
+}
+
+/* Asegura que el contenido esté por encima del degradado */
+.servicios > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* --- TÍTULO --- */
+.servicios h2 {
+  font-size: 3rem;
+  color: #008fa1; /* Azul un poco más fuerte para contraste */
+  text-shadow: 0 2px 10px rgba(255, 255, 255, 0.8);
+  background-color: rgba(255, 255, 255, 0.7); /* Pastilla suave detrás del texto */
+  padding: 10px 30px;
+  border-radius: 50px;
+  backdrop-filter: blur(5px); /* Efecto vidrio */
+  margin-top: 2rem;
+}
+
+/* --- CONTENEDOR DE TARJETAS --- */
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  margin-bottom: 2rem; /* Separación del final */
+}
+
+/* --- TARJETAS INDIVIDUALES --- */
+.card {
+  background: #ffffff;
+  width: 280px;
+  padding: 30px 20px;
+  border-radius: 20px;
+  text-align: center;
+  
+  /* Sombra de alta calidad (estilo Apple/Moderno) */
+  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+}
+
+/* Efecto al pasar el mouse */
+.card:hover {
+  transform: translateY(-10px); /* Sube un poco */
+  box-shadow: 0 20px 40px -5px rgba(11, 188, 214, 0.3); /* Sombra turquesa brillante */
+  border-color: #0bbcd6;
+}
+
+.card h3 {
+  color: #0bbcd6;
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: 1rem;
+  color: #555;
+  line-height: 1.4;
+}
+
+/* --- ICONOS (Si agregaste los <div> en el JSX) --- */
+.card .icon {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  display: block;
+}
